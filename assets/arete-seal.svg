@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="The Arete Society Heritage Seal">
+  <g fill="none">
+    <circle cx="256" cy="256" r="238" stroke="#CEAE72" stroke-width="4"/>
+    <circle cx="256" cy="256" r="222" stroke="#F4EFE6" stroke-width="1.5" opacity="0.88"/>
+    <circle cx="256" cy="256" r="196" stroke="#CEAE72" stroke-width="2"/>
+  </g>
+  <g>
+    <polygon points="465.0,249.5 471.5,256.0 465.0,262.5 458.5,256.0" fill="#CEAE72"/>
+    <circle cx="437.0" cy="360.5" r="2.4" fill="#F4EFE6"/>
+    <circle cx="360.5" cy="437.0" r="2.4" fill="#F4EFE6"/>
+    <polygon points="256.0,458.5 262.5,465.0 256.0,471.5 249.5,465.0" fill="#CEAE72"/>
+    <circle cx="151.5" cy="437.0" r="2.4" fill="#F4EFE6"/>
+    <circle cx="75.0" cy="360.5" r="2.4" fill="#F4EFE6"/>
+    <polygon points="47.0,249.5 53.5,256.0 47.0,262.5 40.5,256.0" fill="#CEAE72"/>
+    <circle cx="75.0" cy="151.5" r="2.4" fill="#F4EFE6"/>
+    <circle cx="151.5" cy="75.0" r="2.4" fill="#F4EFE6"/>
+    <polygon points="256.0,40.5 262.5,47.0 256.0,53.5 249.5,47.0" fill="#CEAE72"/>
+    <circle cx="360.5" cy="75.0" r="2.4" fill="#F4EFE6"/>
+    <circle cx="437.0" cy="151.5" r="2.4" fill="#F4EFE6"/>
+  </g>
+  <!-- Classical High-Contrast A -->
+  <g>
+    <polygon points="250,136 261,136 173,358 160,358" fill="#F4EFE6"/>
+    <polygon points="252,136 274,136 352,358 324,358" fill="#F4EFE6"/>
+    <rect x="146" y="353" width="42" height="7" fill="#F4EFE6"/>
+    <rect x="310" y="353" width="56" height="7" fill="#F4EFE6"/>
+    <rect x="199" y="288" width="109" height="6" fill="#CEAE72"/>
+    <polygon points="256,220 259.4,234.6 274,238 259.4,241.4 256,256 252.6,241.4 238,238 252.6,234.6" fill="#CEAE72"/>
+    <polygon points="256,314 262,320 256,326 250,320" fill="#CEAE72"/>
+  </g>
+</svg>

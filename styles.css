@@ -1,0 +1,686 @@
+/* ==========================================================================
+   The Arete Society LLC — Editorial Luxury Design System
+   Anchored directly in Logo 4 (Midnight-Slate Heritage Seal):
+   - Midnight Slate: #0E161D / #090F14 / #14202B
+   - Warm Alabaster Ivory: #F4EFE6
+   - Antique Champagne Gold: #CEAE72
+   ========================================================================== */
+
+:root {
+  --bg: #0E161D;
+  --bg-deep: #090F14;
+  --surface: #131E28;
+  --surface-elevated: #182532;
+  --ivory: #F4EFE6;
+  --ivory-soft: #C7C0B3;
+  --slate-muted: #93A2B0;
+  --gold: #CEAE72;
+  --gold-bright: #E2C68D;
+  --gold-line: rgba(206, 174, 114, 0.24);
+  --gold-line-strong: rgba(206, 174, 114, 0.5);
+  --ivory-line: rgba(244, 239, 230, 0.09);
+
+  --font-display: "Cinzel", "Baskerville Old Face", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Garamond, Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --max-w: 1120px;
+  --radius: 4px;
+  --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ivory);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ivory-soft);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--gold);
+  color: var(--bg-deep);
+  padding: 10px 16px;
+  font-weight: 500;
+  z-index: 200;
+}
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Header
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 18px 0;
+  transition: background var(--transition), border-color var(--transition), padding var(--transition);
+  border-bottom: 1px solid transparent;
+}
+
+.site-header.scrolled {
+  background: rgba(14, 22, 29, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: var(--gold-line);
+  padding: 12px 0;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--ivory);
+}
+
+.brand-seal {
+  display: block;
+  transition: transform 600ms ease;
+}
+
+.brand-lockup:hover .brand-seal {
+  transform: rotate(15deg);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--ivory);
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.primary-nav a {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ivory-soft);
+  transition: color var(--transition);
+}
+
+.primary-nav a:hover {
+  color: var(--gold-bright);
+}
+
+.primary-nav a.nav-cta {
+  padding: 8px 18px;
+  border: 1px solid var(--gold-line-strong);
+  border-radius: var(--radius);
+  color: var(--gold);
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.primary-nav a.nav-cta:hover {
+  background: var(--gold);
+  color: var(--bg-deep);
+  border-color: var(--gold);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius);
+  width: 42px;
+  height: 38px;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: var(--gold);
+  transition: transform var(--transition);
+}
+
+/* Hero Section
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: 132px 0 96px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(206, 174, 114, 0.08) 0%, rgba(14, 22, 29, 0) 56%),
+    radial-gradient(circle at 50% 100%, rgba(9, 15, 20, 0.8) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+}
+
+.seal-stage {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.hero-seal {
+  filter: drop-shadow(0 18px 42px rgba(0, 0, 0, 0.45));
+}
+
+.seal-ring-orbit {
+  transform-origin: 256px 256px;
+  animation: slowOrbit 140s linear infinite;
+}
+
+@keyframes slowOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.inscription {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.34em;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.rule-line {
+  display: inline-block;
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.75;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5.2vw, 56px);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  color: var(--ivory);
+  margin-bottom: 22px;
+}
+
+.hero-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2.3vw, 25px);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ivory-soft);
+  max-width: 660px;
+  margin: 0 auto 38px;
+}
+
+.hero-lead em {
+  color: var(--gold-bright);
+  font-style: italic;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--transition);
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--bg-deep);
+  border-color: var(--gold);
+}
+
+.btn-primary:hover {
+  background: var(--gold-bright);
+  border-color: var(--gold-bright);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ivory);
+  border-color: var(--gold-line-strong);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  background: rgba(206, 174, 114, 0.06);
+  transform: translateY(-1px);
+}
+
+/* Ornamental Section Divider
+   -------------------------------------------------------------------------- */
+.section-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 8px 0;
+}
+
+.ornament-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-line-strong), transparent);
+}
+
+.ornament-diamond {
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+/* Sections
+   -------------------------------------------------------------------------- */
+.section {
+  padding: 96px 0;
+}
+
+.section-alt {
+  background: var(--bg-deep);
+  border-top: 1px solid var(--ivory-line);
+  border-bottom: 1px solid var(--ivory-line);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 60px;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ivory);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+h2 em {
+  color: var(--gold-bright);
+  font-style: italic;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: var(--slate-muted);
+}
+
+/* Ethos Pillars
+   -------------------------------------------------------------------------- */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.pillar-card {
+  background: var(--surface);
+  border: 1px solid var(--ivory-line);
+  border-top: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 36px 30px;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.pillar-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-line-strong);
+}
+
+.pillar-numeral {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.pillar-card h3 {
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 500;
+  color: var(--ivory);
+  margin-bottom: 12px;
+}
+
+.pillar-card p {
+  font-size: 15px;
+  color: var(--slate-muted);
+  line-height: 1.75;
+}
+
+/* Ventures Grid
+   -------------------------------------------------------------------------- */
+.ventures-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 28px;
+}
+
+.venture-card {
+  background: var(--surface);
+  border: 1px solid var(--ivory-line);
+  border-radius: var(--radius);
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.venture-featured {
+  border-color: var(--gold-line-strong);
+  background: linear-gradient(160deg, rgba(206, 174, 114, 0.07) 0%, var(--surface) 48%);
+}
+
+.venture-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.badge-gold, .badge-muted {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 2px;
+}
+
+.badge-gold {
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-line-strong);
+  background: rgba(206, 174, 114, 0.1);
+}
+
+.badge-muted {
+  color: var(--slate-muted);
+  border: 1px solid var(--ivory-line);
+  background: rgba(244, 239, 230, 0.03);
+}
+
+.venture-year {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--slate-muted);
+}
+
+.venture-card h3 {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--ivory);
+  margin-bottom: 14px;
+}
+
+.venture-desc {
+  font-size: 15.5px;
+  color: var(--ivory-soft);
+  margin-bottom: 24px;
+}
+
+.venture-pillars {
+  list-style: none;
+  border-top: 1px solid var(--ivory-line);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.venture-pillars li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--slate-muted);
+}
+
+.venture-pillars li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.venture-note {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--ivory-line);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--gold);
+}
+
+/* Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  padding: 64px 0 48px;
+  text-align: center;
+  background: var(--bg);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-wordmark {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.24em;
+  color: var(--ivory);
+}
+
+.footer-sub {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: var(--gold);
+}
+
+.footer-links {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer-links a {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--slate-muted);
+  transition: color var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--gold-bright);
+}
+
+.footer-legal {
+  font-size: 12.5px;
+  color: var(--slate-muted);
+  padding-top: 16px;
+  border-top: 1px solid var(--ivory-line);
+  width: 100%;
+  max-width: 520px;
+}
+
+/* Reveal Animation
+   -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 650ms ease, transform 650ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 920px) {
+  .pillars-grid,
+  .ventures-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 72px 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .primary-nav {
+    position: fixed;
+    top: 72px;
+    left: 20px;
+    right: 20px;
+    background: var(--surface-elevated);
+    border: 1px solid var(--gold-line);
+    border-radius: var(--radius);
+    padding: 24px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity var(--transition), transform var(--transition);
+  }
+
+  .primary-nav.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .seal-ring-orbit {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

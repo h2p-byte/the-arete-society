@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" fill="#0E161D"/>
+  <circle cx="512" cy="410" r="238" fill="none" stroke="#CEAE72" stroke-width="4"/>
+  <circle cx="512" cy="410" r="222" fill="none" stroke="#F4EFE6" stroke-width="1.5"/>
+  <circle cx="512" cy="410" r="196" fill="none" stroke="#CEAE72" stroke-width="2"/>
+  <polygon points="721.0,403.5 727.5,410.0 721.0,416.5 714.5,410.0" fill="#CEAE72"/><circle cx="693.0" cy="514.5" r="2.4" fill="#F4EFE6"/><circle cx="616.5" cy="591.0" r="2.4" fill="#F4EFE6"/><polygon points="512.0,612.5 518.5,619.0 512.0,625.5 505.5,619.0" fill="#CEAE72"/><circle cx="407.5" cy="591.0" r="2.4" fill="#F4EFE6"/><circle cx="331.0" cy="514.5" r="2.4" fill="#F4EFE6"/><polygon points="303.0,403.5 309.5,410.0 303.0,416.5 296.5,410.0" fill="#CEAE72"/><circle cx="331.0" cy="305.5" r="2.4" fill="#F4EFE6"/><circle cx="407.5" cy="229.0" r="2.4" fill="#F4EFE6"/><polygon points="512.0,194.5 518.5,201.0 512.0,207.5 505.5,201.0" fill="#CEAE72"/><circle cx="616.5" cy="229.0" r="2.4" fill="#F4EFE6"/><circle cx="693.0" cy="305.5" r="2.4" fill="#F4EFE6"/>
+  <!-- Classical Contrast A -->
+  <polygon points="506,290 517,290 429,512 416,512" fill="#F4EFE6"/>
+  <polygon points="508,290 530,290 608,512 580,512" fill="#F4EFE6"/>
+  <rect x="402" y="507" width="42" height="7" fill="#F4EFE6"/>
+  <rect x="566" y="507" width="56" height="7" fill="#F4EFE6"/>
+  <rect x="455" y="442" width="109" height="6" fill="#CEAE72"/>
+  <polygon points="512,374 515.4,388.6 530,392 515.4,395.4 512,410 508.6,395.4 494,392 508.6,388.6" fill="#CEAE72"/>
+  <polygon points="512,468 518,474 512,480 506,474" fill="#CEAE72"/>
+  <text x="512" y="778" text-anchor="middle" fill="#F4EFE6" font-family="'Baskerville Old Face', Georgia, serif" font-size="64" letter-spacing="13">THE ARETE SOCIETY</text>
+  <text x="512" y="834" text-anchor="middle" fill="#CEAE72" font-family="Garamond, Georgia, serif" font-size="22" letter-spacing="10">EST.  MMXXVI</text>
+  <rect x="296" y="825" width="64" height="2" fill="#CEAE72"/>
+  <rect x="664" y="825" width="64" height="2" fill="#CEAE72"/>
+</svg>
