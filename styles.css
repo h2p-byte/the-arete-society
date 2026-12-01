@@ -67,6 +67,18 @@ body {
   top: 12px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .container {
   width: 100%;
   max-width: var(--max-w);
@@ -396,48 +408,358 @@ h2 em {
   color: var(--slate-muted);
 }
 
-/* Ethos Pillars
+/* Ethos Pillars — 3D Physical Flip Cards
    -------------------------------------------------------------------------- */
 .pillars-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
+  padding-bottom: 24px;
 }
 
 .pillar-card {
-  background: var(--surface);
-  border: 1px solid var(--ivory-line);
-  border-top: 2px solid var(--gold);
-  border-radius: var(--radius);
-  padding: 36px 30px;
-  transition: transform var(--transition), border-color var(--transition);
+  position: relative;
 }
 
-.pillar-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--gold-line-strong);
+.pillar-flip {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  perspective: 1100px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  border-radius: 6px;
+  outline: none;
+}
+
+.pillar-flip:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+}
+
+.pillar-shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(4, 8, 12, 0.72);
+  filter: blur(12px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.pillar-tilt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 480ms cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform;
+}
+
+.pillar-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  transform-style: preserve-3d;
+  cursor: grab;
+  will-change: transform;
+}
+
+.pillar-flip.is-dragging .pillar-body {
+  cursor: grabbing;
+}
+
+/* Physical 3D card slab thickness slices */
+.pillar-edge-slice {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(
+    180deg,
+    #6b593a 0%,
+    #243340 16%,
+    #1b2834 82%,
+    #4c402c 100%
+  );
+  border: 1px solid #354552;
+  pointer-events: none;
+}
+
+/* Shared front & back face surface (strictly opaque so 3D edge slices never bleed through) */
+.pillar-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.pillar-face-front {
+  transform: translateZ(3px);
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(165deg, rgba(206, 174, 114, 0.06) 0%, rgba(206, 174, 114, 0) 44%),
+    linear-gradient(180deg, #131e28 0%, #0f1922 100%);
+  border: 1px solid var(--gold-line);
+  border-top: 2px solid var(--gold);
+  box-shadow: inset 0 1px 0 rgba(244, 239, 230, 0.04);
+}
+
+.pillar-face-back {
+  transform: rotateY(180deg) translateZ(3px);
+  background-color: var(--surface-elevated);
+  background-image:
+    linear-gradient(160deg, rgba(206, 174, 114, 0.08) 0%, rgba(206, 174, 114, 0) 46%),
+    linear-gradient(180deg, #182532 0%, #131e28 100%);
+  border: 1px solid var(--gold-line-strong);
+  border-top: 2px solid var(--gold-bright);
+  box-shadow: inset 0 1px 0 rgba(244, 239, 230, 0.06);
+}
+
+/* Front Plaque Layout */
+.pillar-front-inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 36px 28px 54px;
+}
+
+.pillar-eyebrow {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(206, 174, 114, 0.72);
+  margin-bottom: 10px;
 }
 
 .pillar-numeral {
   font-family: var(--font-display);
-  font-size: 20px;
-  letter-spacing: 0.14em;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.16em;
   color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.pillar-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 96px;
+  margin-bottom: 22px;
+}
+
+.pillar-ornament-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-line-strong), transparent);
+}
+
+.pillar-ornament-diamond {
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.pillar-face-front h3 {
+  font-family: var(--font-serif);
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: 0.02em;
+  color: var(--ivory);
+  max-width: 14ch;
+}
+
+.pillar-cue {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--slate-muted);
+  opacity: 0.82;
+  transition: color var(--transition), opacity var(--transition);
+}
+
+.pillar-cue-icon {
+  color: var(--gold);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.pillar-flip:hover .pillar-cue,
+.pillar-flip:focus-visible .pillar-cue {
+  color: var(--gold-bright);
+  opacity: 1;
+}
+
+.pillar-cue-touch {
+  display: none;
+}
+
+/* Back Editorial Detail Layout */
+.pillar-back-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 28px;
+  text-align: left;
+}
+
+.pillar-back-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.pillar-back-numeral {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+}
+
+.pillar-pin-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate-muted);
+  transition: color var(--transition);
+}
+
+.pin-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-line-strong);
+  background: transparent;
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.pillar-flip[data-locked="true"] .pillar-pin-status {
+  color: var(--gold-bright);
+}
+
+.pillar-flip[data-locked="true"] .pin-dot {
+  background: var(--gold);
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 8px rgba(206, 174, 114, 0.55);
+}
+
+.pin-label-pinned,
+.pin-label-touch {
+  display: none;
+}
+
+.pillar-flip[data-locked="true"] .pin-label-unpinned {
+  display: none;
+}
+
+.pillar-flip[data-locked="true"] .pin-label-pinned {
+  display: inline;
+}
+
+.pillar-back-title {
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.22;
+  color: var(--ivory);
+  margin-bottom: 14px;
+}
+
+.pillar-back-rule {
+  width: 36px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.7;
   margin-bottom: 16px;
 }
 
-.pillar-card h3 {
-  font-family: var(--font-serif);
-  font-size: 25px;
-  font-weight: 500;
-  color: var(--ivory);
-  margin-bottom: 12px;
+.pillar-back-inner p {
+  font-size: 15px;
+  color: var(--ivory-soft);
+  line-height: 1.72;
 }
 
-.pillar-card p {
-  font-size: 15px;
-  color: var(--slate-muted);
-  line-height: 1.75;
+/* Dynamic Specular Light Sweep & Edge Shading */
+.pillar-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.pillar-shade {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.pillar-band {
+  height: 220%;
+  width: 38%;
+  flex-shrink: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(244, 239, 230, 0.45) 38%,
+    rgba(226, 198, 141, 0.85) 50%,
+    rgba(244, 239, 230, 0.45) 62%,
+    transparent 100%
+  );
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@media (hover: none) {
+  .pillar-cue-desktop,
+  .pin-label-unpinned,
+  .pin-label-pinned,
+  .pillar-flip[data-locked="true"] .pin-label-pinned {
+    display: none;
+  }
+
+  .pillar-cue-touch,
+  .pin-label-touch {
+    display: inline;
+  }
 }
 
 /* Ventures Grid
@@ -629,14 +951,58 @@ h2 em {
 
 /* Responsive
    -------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .pillar-flip {
+    height: 382px;
+  }
+
+  .pillar-back-inner {
+    padding: 26px 22px;
+  }
+
+  .pillar-back-inner p {
+    font-size: 14.5px;
+    line-height: 1.68;
+  }
+}
+
 @media (max-width: 920px) {
   .pillars-grid,
   .ventures-grid {
     grid-template-columns: 1fr;
   }
 
+  .pillars-grid {
+    gap: 36px;
+  }
+
+  .pillar-flip {
+    height: 330px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .pillar-back-inner {
+    padding: 30px 28px;
+  }
+
+  .pillar-back-inner p {
+    font-size: 15px;
+    line-height: 1.72;
+  }
+
   .section {
     padding: 72px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .pillar-flip {
+    height: 348px;
+  }
+
+  .pillar-back-inner {
+    padding: 26px 22px;
   }
 }
 
@@ -681,6 +1047,9 @@ h2 em {
   .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+  .pillar-tilt {
     transition: none;
   }
 }
