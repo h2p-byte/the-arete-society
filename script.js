@@ -2,13 +2,17 @@
   const header = document.getElementById('site-header');
   const navToggle = document.getElementById('nav-toggle');
   const primaryNav = document.getElementById('primary-nav');
+  const heroScrollCue = document.getElementById('hero-scroll-cue');
 
-  // Sticky header backdrop on scroll
+  // Sticky header backdrop & hero scroll cue visibility
   const onScroll = () => {
     if (window.scrollY > 24) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
+    }
+    if (heroScrollCue) {
+      heroScrollCue.classList.toggle('is-scrolled', window.scrollY > 40);
     }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -53,9 +57,9 @@
     if (!cards.length) return;
 
     const DEG_PER_PX = 0.6;
-    const STIFFNESS = 170;
-    const DAMPING = 20;
-    const PROJECTION = 0.22;
+    const STIFFNESS = 38;
+    const DAMPING = 10.6;
+    const PROJECTION = 0.26;
     const FLICK_SPEED = 450;
     const MAX_HALF_TURNS = 4;
     const DRAG_SLOP = 5;
@@ -209,7 +213,7 @@
           s.angle += s.velocity * h;
         }
 
-        if (Math.abs(s.angle - s.target) < 0.05 && Math.abs(s.velocity) < 0.5) {
+        if (Math.abs(s.angle - s.target) < 0.08 && Math.abs(s.velocity) < 0.8) {
           s.target = sideOf(s.target) ? 180 : 0;
           s.angle = s.target;
           s.velocity = 0;
@@ -430,6 +434,89 @@
     });
   };
 
+  // Subtle cursor-tracked ambient sheen & feather-light seal parallax in the hero
+  const initHeroAmbient = () => {
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = window.matchMedia('(pointer: fine)');
+    if (motionQuery.matches || !finePointer.matches) return;
+
+    const state = {
+      tx: 50,
+      ty: 38,
+      cx: 50,
+      cy: 38,
+      tpx: 0,
+      tpy: 0,
+      cpx: 0,
+      cpy: 0,
+      raf: 0,
+    };
+
+    const tick = () => {
+      const ease = 0.085;
+      state.cx += (state.tx - state.cx) * ease;
+      state.cy += (state.ty - state.cy) * ease;
+      state.cpx += (state.tpx - state.cpx) * ease;
+      state.cpy += (state.tpy - state.cpy) * ease;
+
+      hero.style.setProperty('--hero-mx', `${state.cx.toFixed(2)}%`);
+      hero.style.setProperty('--hero-my', `${state.cy.toFixed(2)}%`);
+      hero.style.setProperty('--seal-px', `${state.cpx.toFixed(2)}px`);
+      hero.style.setProperty('--seal-py', `${state.cpy.toFixed(2)}px`);
+
+      const settled =
+        Math.abs(state.tx - state.cx) < 0.04 &&
+        Math.abs(state.ty - state.cy) < 0.04 &&
+        Math.abs(state.tpx - state.cpx) < 0.04 &&
+        Math.abs(state.tpy - state.cpy) < 0.04;
+
+      if (settled) {
+        state.raf = 0;
+        return;
+      }
+      state.raf = requestAnimationFrame(tick);
+    };
+
+    const kick = () => {
+      if (!state.raf) {
+        state.raf = requestAnimationFrame(tick);
+      }
+    };
+
+    hero.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || motionQuery.matches) return;
+      hero.style.setProperty('--hero-spot-opacity', '1');
+    });
+
+    hero.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || motionQuery.matches) return;
+      const rect = hero.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = (e.clientX - rect.left) / rect.width;
+      const ny = (e.clientY - rect.top) / rect.height;
+      state.tx = nx * 100;
+      state.ty = ny * 100;
+      state.tpx = (nx - 0.5) * 12;
+      state.tpy = (ny - 0.5) * 10;
+      hero.style.setProperty('--hero-spot-opacity', '1');
+      kick();
+    });
+
+    hero.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      state.tx = 50;
+      state.ty = 38;
+      state.tpx = 0;
+      state.tpy = 0;
+      hero.style.setProperty('--hero-spot-opacity', '0');
+      kick();
+    });
+  };
+
+  initHeroAmbient();
   initPillarFlipCards();
 
   // Keep copyright year current

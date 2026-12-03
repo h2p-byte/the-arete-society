@@ -34,7 +34,9 @@
 
       <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
         <a href="#ethos">Ethos</a>
-        <a href="#ventures" class="nav-cta">Ventures</a>
+        <a href="#ventures" class="nav-cta">
+          <span class="btn-surface">Ventures</span>
+        </a>
       </nav>
     </div>
   </header>
@@ -43,58 +45,94 @@
     <!-- Hero Section -->
     <section class="hero" id="top">
       <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-spotlight" aria-hidden="true"></div>
+      <svg class="hero-rings" viewBox="0 0 900 900" aria-hidden="true">
+        <g class="hero-rings-outer" fill="none" stroke="#CEAE72">
+          <circle cx="450" cy="450" r="410" stroke-width="0.75" stroke-dasharray="3 11" opacity="0.55" />
+          <circle cx="450" cy="450" r="338" stroke-width="0.6" opacity="0.32" />
+          <line x1="450" y1="22" x2="450" y2="54" stroke-width="0.8" opacity="0.5" />
+          <line x1="450" y1="846" x2="450" y2="878" stroke-width="0.8" opacity="0.5" />
+          <line x1="22" y1="450" x2="54" y2="450" stroke-width="0.8" opacity="0.5" />
+          <line x1="846" y1="450" x2="878" y2="450" stroke-width="0.8" opacity="0.5" />
+        </g>
+        <g class="hero-rings-inner" fill="none" stroke="#F4EFE6">
+          <circle cx="450" cy="450" r="264" stroke-width="0.5" stroke-dasharray="1 14" opacity="0.38" />
+        </g>
+      </svg>
       <div class="container hero-inner">
-        <div class="seal-stage reveal">
-          <svg class="hero-seal" viewBox="0 0 512 512" width="224" height="224" role="img" aria-label="The Arete Society Heritage Seal">
-            <g class="seal-ring-orbit" fill="none">
-              <circle cx="256" cy="256" r="238" stroke="#CEAE72" stroke-width="3.6" />
-              <circle cx="256" cy="256" r="222" stroke="#F4EFE6" stroke-width="1.4" opacity="0.82" />
-              <circle cx="256" cy="256" r="196" stroke="#CEAE72" stroke-width="1.8" />
-              <!-- Cardinal diamonds & 30-deg classical markers -->
-              <polygon points="465,249.5 471.5,256 465,262.5 458.5,256" fill="#CEAE72" />
-              <polygon points="256,458.5 262.5,465 256,471.5 249.5,465" fill="#CEAE72" />
-              <polygon points="47,249.5 53.5,256 47,262.5 40.5,256" fill="#CEAE72" />
-              <polygon points="256,40.5 262.5,47 256,53.5 249.5,47" fill="#CEAE72" />
-              <circle cx="437" cy="360.5" r="2.4" fill="#F4EFE6" />
-              <circle cx="360.5" cy="437" r="2.4" fill="#F4EFE6" />
-              <circle cx="151.5" cy="437" r="2.4" fill="#F4EFE6" />
-              <circle cx="75" cy="360.5" r="2.4" fill="#F4EFE6" />
-              <circle cx="75" cy="151.5" r="2.4" fill="#F4EFE6" />
-              <circle cx="151.5" cy="75" r="2.4" fill="#F4EFE6" />
-              <circle cx="360.5" cy="75" r="2.4" fill="#F4EFE6" />
-              <circle cx="437" cy="151.5" r="2.4" fill="#F4EFE6" />
-            </g>
-            <!-- Sculptural Classical A -->
-            <g>
-              <polygon points="250,136 261,136 173,358 160,358" fill="#F4EFE6" />
-              <polygon points="252,136 274,136 352,358 324,358" fill="#F4EFE6" />
-              <rect x="146" y="353" width="42" height="7" fill="#F4EFE6" />
-              <rect x="310" y="353" width="56" height="7" fill="#F4EFE6" />
-              <rect x="199" y="288" width="109" height="6" fill="#CEAE72" />
-              <polygon points="256,220 259.4,234.6 274,238 259.4,241.4 256,256 252.6,241.4 238,238 252.6,234.6" fill="#CEAE72" />
-              <polygon points="256,314 262,320 256,326 250,320" fill="#CEAE72" />
-            </g>
-          </svg>
+        <div class="seal-stage reveal hero-reveal" style="--reveal-delay: 0ms;">
+          <div class="seal-parallax">
+            <svg class="hero-seal" viewBox="0 0 512 512" width="224" height="224" role="img" aria-label="The Arete Society Heritage Seal">
+              <g class="seal-ring-orbit" fill="none">
+                <circle cx="256" cy="256" r="238" stroke="#CEAE72" stroke-width="3.6" />
+                <circle cx="256" cy="256" r="222" stroke="#F4EFE6" stroke-width="1.4" opacity="0.82" />
+                <circle cx="256" cy="256" r="196" stroke="#CEAE72" stroke-width="1.8" />
+                <!-- Cardinal diamonds & 30-deg classical markers -->
+                <polygon points="465,249.5 471.5,256 465,262.5 458.5,256" fill="#CEAE72" />
+                <polygon points="256,458.5 262.5,465 256,471.5 249.5,465" fill="#CEAE72" />
+                <polygon points="47,249.5 53.5,256 47,262.5 40.5,256" fill="#CEAE72" />
+                <polygon points="256,40.5 262.5,47 256,53.5 249.5,47" fill="#CEAE72" />
+                <circle cx="437" cy="360.5" r="2.4" fill="#F4EFE6" />
+                <circle cx="360.5" cy="437" r="2.4" fill="#F4EFE6" />
+                <circle cx="151.5" cy="437" r="2.4" fill="#F4EFE6" />
+                <circle cx="75" cy="360.5" r="2.4" fill="#F4EFE6" />
+                <circle cx="75" cy="151.5" r="2.4" fill="#F4EFE6" />
+                <circle cx="151.5" cy="75" r="2.4" fill="#F4EFE6" />
+                <circle cx="360.5" cy="75" r="2.4" fill="#F4EFE6" />
+                <circle cx="437" cy="151.5" r="2.4" fill="#F4EFE6" />
+              </g>
+              <!-- Sculptural Classical A -->
+              <g>
+                <polygon points="250,136 261,136 173,358 160,358" fill="#F4EFE6" />
+                <polygon points="252,136 274,136 352,358 324,358" fill="#F4EFE6" />
+                <rect x="146" y="353" width="42" height="7" fill="#F4EFE6" />
+                <rect x="310" y="353" width="56" height="7" fill="#F4EFE6" />
+                <rect x="199" y="288" width="109" height="6" fill="#CEAE72" />
+                <polygon class="seal-star-glint" points="256,220 259.4,234.6 274,238 259.4,241.4 256,256 252.6,241.4 238,238 252.6,234.6" fill="#CEAE72" />
+                <polygon class="seal-diamond-glint" points="256,314 262,320 256,326 250,320" fill="#CEAE72" />
+              </g>
+            </svg>
+          </div>
         </div>
 
-        <div class="inscription reveal" aria-label="Established 2026">
-          <span class="rule-line"></span>
+        <div class="inscription reveal hero-reveal" style="--reveal-delay: 130ms;" aria-label="Established 2026">
+          <span class="rule-line rule-line-left"></span>
           <span>EST. MMXXVI</span>
-          <span class="rule-line"></span>
+          <span class="rule-line rule-line-right"></span>
         </div>
 
-        <h1 class="hero-title reveal">THE ARETE SOCIETY</h1>
+        <h1 class="hero-title reveal hero-reveal" style="--reveal-delay: 250ms;">THE ARETE SOCIETY</h1>
 
-        <p class="hero-lead reveal">
+        <p class="hero-lead reveal hero-reveal" style="--reveal-delay: 370ms;">
           An independent holding company dedicated to building high-standard digital communities,
           editorial publications, and enduring software rooted in <em>aret&#275;</em> &mdash; the disciplined pursuit of excellence.
         </p>
 
-        <div class="hero-actions reveal">
-          <a href="#ventures" class="btn btn-primary">Explore Ventures</a>
-          <a href="#ethos" class="btn btn-outline">Our Philosophy</a>
+        <div class="hero-actions reveal hero-reveal" style="--reveal-delay: 490ms;">
+          <a href="#ventures" class="btn btn-primary">
+            <span class="btn-surface">
+              <span>Explore Ventures</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </span>
+          </a>
+          <a href="#ethos" class="btn btn-outline">
+            <span class="btn-surface">
+              <span>Our Philosophy</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </span>
+          </a>
         </div>
       </div>
+
+      <a href="#ethos" class="hero-scroll-cue" id="hero-scroll-cue" aria-label="Scroll to Our Philosophy">
+        <span class="hero-scroll-line" aria-hidden="true"></span>
+      </a>
     </section>
 
     <!-- Classical Divider -->
@@ -360,6 +398,23 @@
               <li>Transparent moderation standards &amp; age-appropriate governance tiers</li>
               <li>Original visual systems, documentation &amp; platform tooling</li>
             </ul>
+            <div class="venture-actions">
+              <a
+                href="https://appearance.guide/"
+                class="btn btn-outline btn-venture"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="btn-surface">
+                  <span>Visit The Appearance Guide</span>
+                  <svg class="btn-arrow btn-arrow-external" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </span>
+              </a>
+              <span class="venture-domain" aria-hidden="true">appearance.guide</span>
+            </div>
           </article>
 
           <article class="venture-card venture-future reveal">
